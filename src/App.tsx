@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CATEGORIES } from './data';
-import { Category, Question } from './types';
+import { Category } from './types';
 import LandingPage from './components/LandingPage';
 import QuizView from './components/QuizView';
 import ResultsView from './components/ResultsView';
@@ -31,15 +31,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
+    <div className="min-h-screen bg-surface text-white font-sans mesh-bg">
       <AnimatePresence mode="wait">
         {screen === 'landing' && (
           <motion.div
             key="landing"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
+            exit={{ opacity: 0, y: -30 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <LandingPage categories={CATEGORIES} onStart={handleStartQuiz} />
           </motion.div>
@@ -48,10 +48,10 @@ export default function App() {
         {screen === 'quiz' && selectedCategory && (
           <motion.div
             key="quiz"
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.3 }}
+            exit={{ opacity: 0, x: -40 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <QuizView 
               category={selectedCategory} 
@@ -64,10 +64,10 @@ export default function App() {
         {screen === 'results' && selectedCategory && (
           <motion.div
             key="results"
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.05 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
             <ResultsView 
               category={selectedCategory} 

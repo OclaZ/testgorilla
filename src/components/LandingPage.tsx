@@ -1,66 +1,129 @@
 import { Category } from '../types';
-import { BookOpen, ChevronRight, GraduationCap } from 'lucide-react';
+import { BookOpen, ChevronRight, Sparkles, Zap } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 interface Props {
   categories: Category[];
   onStart: (category: Category) => void;
 }
 
+const CATEGORY_ICONS: Record<string, string> = {
+  mlops: '⚙️',
+  docker: '🐳',
+  fastapi: '⚡',
+  numpy: '🔢',
+  pandas: '🐼',
+  matplotlib: '📊',
+  'scikit-learn': '🤖',
+  'deep-learning': '🧠',
+  nlp: '💬',
+  sql: '🗃️',
+  etl: '🔄',
+};
+
+const container = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.06,
+    },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 20, scale: 0.96 },
+  show: { opacity: 1, y: 0, scale: 1 },
+};
+
 export default function LandingPage({ categories, onStart }: Props) {
   return (
-    <div className="max-w-6xl mx-auto px-4 py-12">
-      <header className="text-center mb-16">
-        <div className="inline-flex items-center justify-center p-3 bg-primary/10 text-primary rounded-2xl mb-6">
-          <GraduationCap size={32} />
-        </div>
-        <h1 className="text-4xl font-bold text-slate-900 mb-4 tracking-tight">
-          Professional Certification Platform
-        </h1>
-        <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-          Choose a category to test your knowledge and track your progress through our 
-          comprehensive certification preparation modules.
-        </p>
+    <div className="max-w-7xl mx-auto px-6 py-16 relative z-10">
+      {/* Hero */}
+      <header className="text-center mb-20">
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.5 }}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-accent-violet/20 text-accent-violet text-sm font-semibold mb-8"
+        >
+          <Sparkles size={14} />
+          <span>Certification Prep Platform</span>
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+          className="text-5xl md:text-7xl font-black mb-6 tracking-tight"
+        >
+          <span className="text-white">Master Your </span>
+          <span className="gradient-text-warm">Tech Skills</span>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 0.6 }}
+          className="text-lg md:text-xl text-white/50 max-w-2xl mx-auto leading-relaxed"
+        >
+          Choose a module below to challenge yourself with curated questions across 
+          Data Science, ML Engineering, and DevOps.
+        </motion.p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Category Grid */}
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+      >
         {categories.map((category) => (
-          <button
+          <motion.button
             key={category.id}
+            variants={item}
             onClick={() => onStart(category)}
-            className="group flex flex-col text-left bg-white p-6 rounded-xl border border-slate-200 shadow-subtle hover:border-primary/40 hover:shadow-lg transition-all duration-300"
-            style={{ 
-              borderColor: category.color ? `${category.color}20` : undefined,
-            }}
+            whileHover={{ y: -4, transition: { duration: 0.2 } }}
+            whileTap={{ scale: 0.98 }}
+            className="group relative flex flex-col text-left p-6 rounded-2xl glass hover:bg-white/[0.07] transition-all duration-300 overflow-hidden"
           >
-            <div className="flex items-center justify-between mb-4">
-              <div 
-                className="p-2 bg-slate-50 text-slate-600 rounded-lg group-hover:bg-primary/10 group-hover:text-primary transition-colors"
-                style={{ 
-                  backgroundColor: category.color ? `${category.color}10` : undefined,
-                  color: category.color || undefined
-                }}
-              >
-                <BookOpen size={20} />
+            {/* Glow effect on hover */}
+            <div
+              className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl pointer-events-none"
+              style={{
+                background: `radial-gradient(circle at 50% 0%, ${category.color || '#8b5cf6'}15 0%, transparent 70%)`,
+              }}
+            />
+
+            <div className="relative z-10">
+              <div className="flex items-center justify-between mb-5">
+                <div className="text-3xl">
+                  {CATEGORY_ICONS[category.id] || '📚'}
+                </div>
+                <span className="text-[11px] font-bold px-2.5 py-1 bg-white/[0.06] text-white/40 rounded-full uppercase tracking-widest">
+                  {category.questions.length} Q
+                </span>
               </div>
-              <span className="text-xs font-semibold px-2 py-1 bg-slate-100 text-slate-600 rounded-full">
-                {category.questions.length} Questions
-              </span>
+
+              <h3 className="text-lg font-bold text-white mb-2 group-hover:text-white transition-colors">
+                {category.name}
+              </h3>
+              <p className="text-white/35 text-sm leading-relaxed mb-6">
+                {category.description}
+              </p>
+
+              <div className="flex items-center gap-1.5 font-semibold text-sm"
+                style={{ color: category.color || '#8b5cf6' }}
+              >
+                <Zap size={14} />
+                <span>Start Challenge</span>
+                <ChevronRight size={14} className="transform group-hover:translate-x-1 transition-transform duration-200" />
+              </div>
             </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-primary transition-colors"
-               style={{ color: category.color }}
-            >
-              {category.name}
-            </h3>
-            <p className="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
-              {category.description}
-            </p>
-            <div className="flex items-center text-primary font-semibold text-sm">
-              Start Quiz
-              <ChevronRight size={16} className="ml-1 transform group-hover:translate-x-1 transition-transform" />
-            </div>
-          </button>
+          </motion.button>
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 }
